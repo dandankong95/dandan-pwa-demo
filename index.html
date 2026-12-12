@@ -126,20 +126,20 @@ img{display:block;max-width:100%}
 /* option cards */
 .opts{display:grid;gap:8px}
 .opt{
-  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
   background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
   padding:13px 14px;transition:all .16s;position:relative;
 }
 .opt:active{transform:scale(.99)}
 .opt .box{
   flex:0 0 auto;width:19px;height:19px;border-radius:6px;border:1.5px solid var(--line2);
-  display:grid;place-items:center;transition:all .16s;background:#fff;
+  display:grid;place-items:center;transition:all .16s;background:#fff;margin-top:2px;
 }
 .opt .box svg{width:12px;height:12px;opacity:0;transform:scale(.6);transition:all .16s}
-.opt .txt{flex:1;min-width:0}
-.opt .nm{font-size:14px;color:var(--ink)}
-.opt .ds{font-size:11.5px;color:var(--ink3);margin-top:1px}
-.opt .pr{font-family:'Gowun Batang',serif;font-size:14px;color:var(--ink2);white-space:nowrap;text-align:right}
+.opt .txt{flex:1;min-width:0;display:block}
+.opt .nm{display:block;font-size:14px;color:var(--ink)}
+.opt .ds{display:block;font-size:11.5px;color:var(--ink3);margin-top:1px}
+.opt .pr{font-family:'Gowun Batang',serif;font-size:14px;color:var(--ink2);white-space:nowrap;text-align:right;padding-top:1px}
 .opt .pr small{display:block;font-size:10.5px;color:var(--ink3);font-family:'Gowun Dodum',sans-serif}
 .opt[aria-pressed="true"]{
   border-color:var(--accent);background:var(--accent-soft);
@@ -550,6 +550,20 @@ footer .f-links a{border-bottom:1px solid var(--line2);color:var(--ink2);font-si
       <div class="steprow"><div class="n">2</div><div><h4>디자인 시안 1회</h4><p>브랜드 색과 사진을 넣어 시안을 보여 드리고, 고칠 곳을 반영합니다.</p></div></div>
       <div class="steprow"><div class="n">3</div><div><h4>제작·링크 배포</h4><p>휴대폰 화면부터 확인하며 만들고, 링크 주소와 QR을 드려요.</p></div></div>
       <div class="steprow"><div class="n">4</div><div><h4>수정·소스 코드 전달</h4><p>오픈 후 1~3회 수정, 원하시면 소스 코드와 사용 설명도 함께 드립니다.</p></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>이런 것도 만들어 드려요</h2><span class="sub">업종만 바꾸면 그대로</span></div>
+    <div class="toggles" style="gap:7px">
+      <span class="tg" style="border-style:dashed">예약·시간표</span>
+      <span class="tg" style="border-style:dashed">견적·주문서</span>
+      <span class="tg" style="border-style:dashed">가계부·정산</span>
+      <span class="tg" style="border-style:dashed">재고·발주 메모</span>
+      <span class="tg" style="border-style:dashed">회원 출석 체크</span>
+      <span class="tg" style="border-style:dashed">다이어리·기록장</span>
+      <span class="tg" style="border-style:dashed">링크페이지</span>
+      <span class="tg" style="border-style:dashed">간단 설문·신청</span>
     </div>
   </div>
 

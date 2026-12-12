@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>미니 웹앱 데모 쇼케이스 · 예약·견적·주문 계산기 3종 | 달빛 웹앱</title>
+<meta name="description" content="외주용 미니 웹앱 실제 작동 데모 — 뷰티샵 예약·견적 계산기, 1인 공방 주문·견적 폼, 크리에이터 클래스 안내 미니앱을 링크 하나로 눌러볼 수 있어요. 설치·회원가입 없이 휴대폰에서 바로 작동합니다.">
+<meta name="keywords" content="미니 웹앱,PWA,웹앱 외주,예약 계산기,견적 계산기,주문 폼,링크페이지,소상공인 홈페이지,원데이 클래스 페이지">
+<meta name="author" content="단단콩">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dandankong95.github.io/dandan-pwa-demo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="달빛 웹앱 · 미니 웹앱 데모">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="눌러보면 바로 되는 미니 웹앱 3종 데모">
+<meta property="og:description" content="뷰티샵 예약·견적 / 1인 공방 주문·견적 / 크리에이터 클래스 안내 — 실제로 클릭·계산해 볼 수 있는 작동 데모예요.">
+<meta property="og:url" content="https://dandankong95.github.io/dandan-pwa-demo/">
+<meta property="og:image" content="https://dandankong95.github.io/dandan-pwa-demo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="눌러보면 바로 되는 미니 웹앱 3종 데모">
+<meta name="twitter:description" content="뷰티샵 예약·견적 / 1인 공방 주문·견적 / 크리에이터 클래스 안내 — 실제 작동 데모">
+<meta name="twitter:image" content="https://dandankong95.github.io/dandan-pwa-demo/og.png">
+<meta name="theme-color" content="#F7F4F0">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="미니 웹앱 데모">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"미니 웹앱 데모 쇼케이스","url":"https://dandankong95.github.io/dandan-pwa-demo/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"ko","description":"뷰티샵 예약·견적, 1인 공방 주문·견적, 크리에이터 클래스 안내 미니 웹앱 실제 작동 데모","author":{"@type":"Person","name":"단단콩"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+<style>
+:root{
+  --bg:#F7F4F0; --bg2:#F0EBE4; --surface:#FFFFFF; --surface2:#FBF8F4;
+  --ink:#2A2521; --ink2:#5E544B; --ink3:#96897C;
+  --line:#E8E0D6; --line2:#DCD1C4;
+  --accent:#C9788F; --accent-dark:#A85A72; --accent-soft:#FBEDF1;
+  --gold:#B08A4F; --ok:#4F8A6B; --warn:#C0703E;
+  --shadow:0 6px 22px rgba(70,55,40,.07);
+  --shadow-2:0 12px 34px rgba(70,55,40,.12);
+  --r:18px;
+}
+body[data-tab="shop"]{--accent:#A97C50; --accent-dark:#8A6238; --accent-soft:#F8F1E7}
+body[data-tab="creator"]{--accent:#7E86B8; --accent-dark:#5E6698; --accent-soft:#EFF1FA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Gowun Dodum','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  font-size:15px;line-height:1.62;word-break:keep-all;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  transition:background .3s;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header ---------- */
+.hero{
+  padding:22px 0 16px;
+  background:linear-gradient(180deg,#FFFDFA,#F7F4F0);
+  border-bottom:1px solid var(--line);
+}
+.hero .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:9px}
+.logo img{width:34px;height:34px;border-radius:9px;box-shadow:0 3px 10px rgba(70,55,40,.16)}
+.logo b{font-family:'Gowun Batang',serif;font-size:15px;letter-spacing:.02em}
+.logo span{font-size:10.5px;color:var(--ink3);letter-spacing:.14em;display:block;line-height:1}
+.live{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ok);
+  background:#EEF7F1;border:1px solid #D6EADD;border-radius:999px;padding:4px 10px;
+}
+.live i{width:5px;height:5px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{
+  font-family:'Gowun Batang',serif;font-size:24px;line-height:1.35;margin:16px 0 8px;letter-spacing:-.01em;
+}
+.hero h1 em{font-style:normal;color:var(--accent);border-bottom:3px solid var(--accent-soft)}
+.hero p{margin:0;font-size:13.5px;color:var(--ink2)}
+.hero .hint{
+  margin-top:12px;display:flex;align-items:center;gap:7px;
+  font-size:11.5px;color:var(--ink3);
+}
+.hero .hint b{font-weight:400;color:var(--accent-dark);background:var(--accent-soft);padding:2px 7px;border-radius:6px}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:40;
+  background:rgba(247,244,240,.94);backdrop-filter:blur(12px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.tabs .inner{display:flex;gap:4px;padding:8px 0;overflow-x:auto;scrollbar-width:none}
+.tabs .inner::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 10px;border-radius:13px;font-size:12px;color:var(--ink3);
+  min-width:104px;transition:all .18s;border:1px solid transparent;line-height:1.25;
+}
+.tab b{font-weight:400;font-size:10px;letter-spacing:.1em;opacity:.7}
+.tab[aria-selected="true"]{
+  background:var(--surface);color:var(--accent-dark);border-color:var(--line);
+  box-shadow:var(--shadow);
+}
+.tab[aria-selected="true"] b{color:var(--accent)}
+.tab .em{font-size:15px;line-height:1}
+
+/* ---------- panels ---------- */
+.panel{display:none;padding:20px 0 8px}
+.panel.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec{margin:0 0 22px}
+.sec-h{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+.sec-h h2{font-family:'Gowun Batang',serif;font-size:16px;margin:0;font-weight:700}
+.sec-h .sub{font-size:11.5px;color:var(--ink3)}
+.sec-h .req{font-size:10px;color:var(--accent-dark);background:var(--accent-soft);border-radius:5px;padding:1px 6px}
+
+/* option cards */
+.opts{display:grid;gap:8px}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+  padding:13px 14px;transition:all .16s;position:relative;
+}
+.opt:active{transform:scale(.99)}
+.opt .box{
+  flex:0 0 auto;width:19px;height:19px;border-radius:6px;border:1.5px solid var(--line2);
+  display:grid;place-items:center;transition:all .16s;background:#fff;
+}
+.opt .box svg{width:12px;height:12px;opacity:0;transform:scale(.6);transition:all .16s}
+.opt .txt{flex:1;min-width:0}
+.opt .nm{font-size:14px;color:var(--ink)}
+.opt .ds{font-size:11.5px;color:var(--ink3);margin-top:1px}
+.opt .pr{font-family:'Gowun Batang',serif;font-size:14px;color:var(--ink2);white-space:nowrap;text-align:right}
+.opt .pr small{display:block;font-size:10.5px;color:var(--ink3);font-family:'Gowun Dodum',sans-serif}
+.opt[aria-pressed="true"]{
+  border-color:var(--accent);background:var(--accent-soft);
+  box-shadow:0 4px 14px rgba(201,120,143,.14);
+}
+body[data-tab="shop"] .opt[aria-pressed="true"]{box-shadow:0 4px 14px rgba(169,124,80,.14)}
+body[data-tab="creator"] .opt[aria-pressed="true"]{box-shadow:0 4px 14px rgba(126,134,184,.14)}
+.opt[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent)}
+.opt[aria-pressed="true"] .box svg{opacity:1;transform:none}
+.opt[aria-pressed="true"] .nm{color:var(--accent-dark)}
+
+/* chips (small toggles) */
+.toggles{display:flex;flex-wrap:wrap;gap:7px}
+.tg{
+  border:1.5px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:8px 13px;font-size:12.5px;color:var(--ink2);transition:all .16s;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.tg .p{font-size:11px;color:var(--ink3)}
+.tg[aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:#fff;
+}
+.tg[aria-pressed="true"] .p{color:rgba(255,255,255,.85)}
+
+/* stepper rows */
+.item{
+  display:flex;align-items:center;gap:12px;background:var(--surface);
+  border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;
+}
+.item.on{border-color:var(--accent);background:var(--accent-soft)}
+.item .txt{flex:1;min-width:0}
+.item .nm{font-size:13.5px}
+.item .ds{font-size:11px;color:var(--ink3)}
+.item .pr{font-size:13px;color:var(--ink2);font-family:'Gowun Batang',serif}
+.step{display:flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.step button{
+  width:28px;height:28px;border-radius:50%;font-size:16px;line-height:1;color:var(--ink2);
+  display:grid;place-items:center;transition:background .15s;
+}
+.step button:active{background:var(--bg2)}
+.step button:disabled{opacity:.3}
+.step .q{min-width:22px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+
+/* radio pills */
+.pills{display:grid;gap:8px}
+.pill{
+  display:flex;align-items:center;gap:10px;background:var(--surface);
+  border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;width:100%;
+  transition:all .16s;
+}
+.pill .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line2);flex:0 0 auto;display:grid;place-items:center}
+.pill .dot:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:0;transform:scale(.4);transition:all .16s}
+.pill[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.pill[aria-checked="true"] .dot{border-color:var(--accent)}
+.pill[aria-checked="true"] .dot:after{opacity:1;transform:none}
+.pill .txt{flex:1;font-size:13.5px}
+.pill .pr{font-size:12.5px;color:var(--ink3);font-family:'Gowun Batang',serif;white-space:nowrap}
+
+/* time slots */
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.slot{
+  border:1.5px solid var(--line);background:var(--surface);border-radius:11px;
+  padding:9px 2px;font-size:12.5px;color:var(--ink2);text-align:center;transition:all .15s;
+  font-variant-numeric:tabular-nums;
+}
+.slot[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(201,120,143,.25)}
+.slot.busy{color:#C9BFB4;background:var(--bg2);border-style:dashed;text-decoration:line-through;cursor:not-allowed}
+.slot.busy small{display:block;font-size:9.5px;text-decoration:none;color:#BAAEA1}
+.slot small{display:block;font-size:9.5px;opacity:.7;line-height:1.2}
+
+/* summary card */
+.sum{
+  background:linear-gradient(180deg,#FFFDFA,#FBF6F0);
+  border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);
+}
+body[data-tab="shop"] .sum{background:linear-gradient(180deg,#FFFDFA,#FAF5EC)}
+body[data-tab="creator"] .sum{background:linear-gradient(180deg,#FFFDFA,#F5F6FC)}
+.sum .line{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2);padding:4px 0}
+.sum .line span:last-child{font-variant-numeric:tabular-nums;color:var(--ink)}
+.sum .line.mute{color:var(--ink3);font-size:12px}
+.sum .line.minus span:last-child{color:var(--accent-dark)}
+.sum hr{border:0;border-top:1px dashed var(--line2);margin:10px 0}
+.sum .total{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sum .total .lb{font-size:13px;color:var(--ink2)}
+.sum .total .val{font-family:'Gowun Batang',serif;font-size:27px;letter-spacing:-.02em;color:var(--accent-dark)}
+body[data-tab="shop"] .sum .total .val{color:#8A6238}
+body[data-tab="creator"] .sum .total .val{color:#5E6698}
+.sum .meta{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;
+}
+.tag{
+  font-size:11.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:4px 9px;
+}
+.tag b{font-weight:400;color:var(--accent-dark)}
+.warn{
+  margin-top:12px;font-size:12px;color:var(--warn);background:#FDF1E8;
+  border:1px solid #F3DCC9;border-radius:10px;padding:9px 12px;display:none;
+}
+.warn.on{display:block}
+.cta-copy{
+  margin-top:14px;width:100%;height:46px;border-radius:13px;
+  background:linear-gradient(135deg,var(--accent-dark),var(--accent));
+  color:#fff;font-size:14px;letter-spacing:.01em;
+  box-shadow:0 8px 20px rgba(201,120,143,.28);
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+body[data-tab="shop"] .cta-copy{box-shadow:0 8px 20px rgba(169,124,80,.26)}
+body[data-tab="creator"] .cta-copy{box-shadow:0 8px 20px rgba(126,134,184,.26)}
+.cta-copy:active{transform:scale(.99)}
+.cta-ghost{
+  margin-top:8px;width:100%;height:42px;border-radius:12px;border:1px solid var(--line2);
+  color:var(--ink2);font-size:13px;background:#fff;
+}
+
+/* creator */
+.profile{
+  background:linear-gradient(160deg,#FBF9FF,#F4F3FB 60%,#F9F5EF);
+  border:1px solid var(--line);border-radius:22px;padding:22px 18px;text-align:center;
+  box-shadow:var(--shadow);
+}
+.avatar{
+  width:74px;height:74px;border-radius:50%;margin:0 auto 12px;
+  background:linear-gradient(140deg,#7E86B8,#A8AED6);
+  color:#fff;font-family:'Gowun Batang',serif;font-size:28px;
+  display:grid;place-items:center;box-shadow:0 8px 20px rgba(126,134,184,.3);
+}
+.profile h2{font-family:'Gowun Batang',serif;font-size:19px;margin:0 0 3px}
+.profile .hd{font-size:12px;color:var(--ink3);letter-spacing:.04em}
+.profile .bio{font-size:13px;color:var(--ink2);margin:10px 0 0}
+.profile .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.profile .chips span{font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink2)}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.links button{
+  background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 4px;
+  font-size:11.5px;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:4px;
+  transition:all .15s;
+}
+.links button:active{transform:scale(.97);background:var(--bg2)}
+.links button .em{font-size:16px}
+.acc{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;margin-bottom:8px}
+.acc-h{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;
+  font-size:13.5px;
+}
+.acc-h .date{
+  flex:0 0 auto;width:44px;text-align:center;border-right:1px solid var(--line);
+  padding-right:10px;line-height:1.15;
+}
+.acc-h .date b{display:block;font-family:'Gowun Batang',serif;font-size:17px;font-weight:700}
+.acc-h .date span{font-size:10px;color:var(--ink3)}
+.acc-h .txt{flex:1;min-width:0}
+.acc-h .txt small{display:block;color:var(--ink3);font-size:11.5px;margin-top:2px}
+.acc-h .arw{transition:transform .2s;color:var(--ink3);font-size:12px}
+.acc[aria-expanded="true"] .acc-h .arw{transform:rotate(180deg)}
+.acc-b{display:none;padding:0 14px 14px;font-size:12.5px;color:var(--ink2);border-top:1px dashed var(--line);margin-top:-2px;padding-top:12px}
+.acc[aria-expanded="true"] .acc-b{display:block;animation:fade .2s}
+.acc-b ul{margin:0;padding-left:16px}
+.acc-b li::marker{color:var(--accent)}
+.badge-ok{font-size:10.5px;color:var(--ok);background:#EEF7F1;border-radius:6px;padding:1px 6px}
+.badge-full{font-size:10.5px;color:var(--ink3);background:var(--bg2);border-radius:6px;padding:1px 6px}
+.stars{color:#D9A441;font-size:12px;letter-spacing:1px}
+.review .who{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:var(--ink3)}
+.review p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.6}
+
+/* info blocks */
+.feats{display:grid;gap:10px}
+.feat{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.feat .ic{
+  flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:var(--accent-soft);
+  display:grid;place-items:center;font-size:16px;
+}
+.feat h4{margin:0 0 2px;font-size:13.5px;font-weight:400;color:var(--ink)}
+.feat p{margin:0;font-size:12px;color:var(--ink3)}
+.steps{display:grid;gap:0;counter-reset:s}
+.steprow{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.steprow:last-child{border-bottom:0}
+.steprow .n{
+  flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;
+  font-size:11.5px;display:grid;place-items:center;margin-top:1px;
+}
+.steprow h4{margin:0;font-size:13.5px;font-weight:400}
+.steprow p{margin:2px 0 0;font-size:12px;color:var(--ink3)}
+.price-3{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.price-3 .pkg{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 10px;text-align:center;
+}
+.price-3 .pkg .lv{font-size:10px;letter-spacing:.12em;color:var(--ink3)}
+.price-3 .pkg .pr{font-family:'Gowun Batang',serif;font-size:15px;margin:4px 0 2px}
+.price-3 .pkg .mt{font-size:10.5px;color:var(--ink3);line-height:1.5}
+.price-3 .pkg.hi{border-color:var(--accent);background:var(--accent-soft)}
+
+/* CTA zone */
+.cta-zone{
+  margin:28px 0 10px;padding:22px 18px;border-radius:22px;
+  background:linear-gradient(160deg,#332A24,#4A3B31 60%,#5A4433);
+  color:#F7F0E7;box-shadow:var(--shadow-2);
+}
+.cta-zone .k{font-size:11px;letter-spacing:.18em;color:#D9BE8F}
+.cta-zone h3{font-family:'Gowun Batang',serif;font-size:20px;line-height:1.4;margin:8px 0 6px}
+.cta-zone p{margin:0;font-size:12.5px;color:#D8CCC0;line-height:1.7}
+.cta-zone .btns{display:grid;gap:8px;margin-top:16px}
+.cta-zone .b{
+  display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:13px;
+  font-size:13.5px;
+}
+.cta-zone .b.main{background:linear-gradient(135deg,#D9BE8F,#EFDCB9);color:#3B2E22;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.cta-zone .b.sub{background:rgba(255,255,255,.1);color:#F3EADF;border:1px solid rgba(255,255,255,.18)}
+.cta-zone .note{font-size:10.5px;color:#B7A697;text-align:center;margin-top:10px}
+
+footer{padding:26px 0 30px;text-align:center;font-size:11px;color:var(--ink3);line-height:1.8}
+footer .f-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+footer .f-links a{border-bottom:1px solid var(--line2);color:var(--ink2);font-size:11.5px}
+
+/* sticky bar */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(247,244,240,0),rgba(247,244,240,.97) 30%);
+  transition:background .3s;
+}
+.dock .box{
+  max-width:720px;margin:0 auto;background:rgba(255,255,255,.96);border:1px solid var(--line);
+  border-radius:16px;box-shadow:0 -2px 18px rgba(70,55,40,.1);
+  padding:10px 12px;display:flex;align-items:center;gap:10px;backdrop-filter:blur(8px);
+}
+.dock .info{flex:1;min-width:0;line-height:1.25}
+.dock .info .lb{font-size:10.5px;color:var(--ink3)}
+.dock .info .vl{font-family:'Gowun Batang',serif;font-size:19px;letter-spacing:-.01em;color:var(--ink)}
+.dock .info .sb{font-size:10.5px;color:var(--ink3)}
+.dock .go{
+  flex:0 0 auto;height:42px;padding:0 16px;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent-dark),var(--accent));color:#fff;
+  font-size:13px;display:flex;align-items:center;gap:6px;
+  box-shadow:0 6px 16px rgba(201,120,143,.3);transition:box-shadow .3s;
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  background:rgba(38,32,27,.94);color:#fff;font-size:12.5px;padding:10px 16px;border-radius:999px;
+  box-shadow:0 10px 26px rgba(0,0,0,.24);opacity:0;pointer-events:none;transition:all .25s;
+  z-index:90;max-width:calc(100% - 32px);text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(min-width:600px){
+  .opts{grid-template-columns:1fr 1fr}
+  .slots{grid-template-columns:repeat(6,1fr)}
+  .hero h1{font-size:28px}
+  .price-3 .pkg .pr{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-tab="beauty">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">
+        <img src="icon-192.png" alt="" width="34" height="34">
+        <div>
+          <b>달빛 웹앱</b>
+          <span>MINI WEB APP</span>
+        </div>
+      </div>
+      <span class="live"><i></i>데모 실제 작동 중</span>
+    </div>
+    <h1>눌러보면 바로 되는<br><em>계산기·예약·견적</em> 미니 웹앱</h1>
+    <p>세 업종 샘플을 그대로 조작해 보세요. 설치·회원가입 없이 링크 하나로 열리고, 휴대폰에서도 똑같이 작동합니다.</p>
+    <div class="hint"><b>Tip</b> 메뉴·옵션을 누르면 아래 금액과 소요 시간이 바로 바뀝니다</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="샘플 업종 선택">
+  <div class="wrap inner" role="tablist">
+    <button class="tab" role="tab" id="tab-beauty" aria-controls="p-beauty" aria-selected="true" data-tab="beauty">
+      <span class="em">💅</span><span>뷰티 예약·견적</span><b>샘플 1</b>
+    </button>
+    <button class="tab" role="tab" id="tab-shop" aria-controls="p-shop" aria-selected="false" data-tab="shop">
+      <span class="em">🕯️</span><span>공방 주문·견적</span><b>샘플 2</b>
+    </button>
+    <button class="tab" role="tab" id="tab-creator" aria-controls="p-creator" aria-selected="false" data-tab="creator">
+      <span class="em">🎓</span><span>클래스 안내</span><b>샘플 3</b>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ PANEL 1 : 뷰티 ============ -->
+  <section class="panel on" id="p-beauty" role="tabpanel" aria-labelledby="tab-beauty">
+    <div class="sec">
+      <div class="sec-h"><h2>시술 메뉴</h2><span class="req">여러 개 선택 가능</span></div>
+      <div class="opts" id="menuList"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>아트 옵션</h2><span class="sub">손톱 10개 기준</span></div>
+      <div class="toggles" id="artList"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>제거·디자이너</h2></div>
+      <div class="toggles" id="removeList" style="margin-bottom:10px"></div>
+      <div class="pills" id="designerList"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h">
+        <h2>예약 시간</h2>
+        <span class="sub" id="todayLabel"></span>
+      </div>
+      <div class="slots" id="slotList"></div>
+      <p style="font-size:11px;color:var(--ink3);margin:8px 0 0">빗금 친 시간은 이미 예약이 찬 시간이에요. 선택한 시술 시간만큼 자동으로 계산해 종료 시각을 알려드려요.</p>
+    </div>
+
+    <div class="sec">
+      <div class="sum" id="beautySum"></div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL 2 : 공방 ============ -->
+  <section class="panel" id="p-shop" role="tabpanel" aria-labelledby="tab-shop">
+    <div class="sec">
+      <div class="sec-h"><h2>상품 담기</h2><span class="sub">수량을 조절해 보세요</span></div>
+      <div class="opts" id="itemList" style="grid-template-columns:1fr"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>포장</h2></div>
+      <div class="pills" id="packList"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>수령 방법</h2></div>
+      <div class="pills" id="shipList"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>추가 옵션</h2><span class="sub">복수 선택</span></div>
+      <div class="toggles" id="extraList"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sum" id="shopSum"></div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL 3 : 크리에이터 ============ -->
+  <section class="panel" id="p-creator" role="tabpanel" aria-labelledby="tab-creator">
+    <div class="sec">
+      <div class="profile">
+        <div class="avatar">민</div>
+        <h2>김민서 · 달빛공방</h2>
+        <p class="hd">@minseo.candle · 캔들 &amp; 디퓨저 원데이 클래스</p>
+        <p class="bio">"처음이라도 괜찮아요.<br>두 시간이면 내 방에 어울리는 향 하나를 들고 갑니다."</p>
+        <div class="chips">
+          <span># 원데이 클래스</span><span># 기업 워크숍</span><span># 향기 선물</span>
+        </div>
+        <div class="links">
+          <button type="button" data-demo="인스타그램"><span class="em">📷</span>인스타그램</button>
+          <button type="button" data-demo="블로그"><span class="em">✎</span>블로그</button>
+          <button type="button" data-demo="카카오톡 채널"><span class="em">💬</span>카톡 문의</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>12월 클래스 일정</h2><span class="sub">눌러서 자세히</span></div>
+      <div id="classList"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>수강 후기</h2><span class="sub">평균 4.9점</span></div>
+      <div id="reviewList"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sum" id="creatorSum"></div>
+    </div>
+  </section>
+
+  <!-- ============ 공통 안내 ============ -->
+  <div class="sec" style="margin-top:30px">
+    <div class="sec-h"><h2>이 데모로 확인할 수 있는 것</h2></div>
+    <div class="feats">
+      <div class="feat">
+        <div class="ic">⚡</div>
+        <div><h4>가격·소요시간이 자동으로</h4><p>옵션을 고를 때마다 총액과 예약 종료 시각이 바로 다시 계산돼요. 문의 전화로 되묻던 일이 줄어요.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic">📋</div>
+        <div><h4>복사해서 바로 보내기</h4><p>예약·주문 내용이 정리된 문구가 한 번에 복사돼요. 손님은 카톡에 붙여 넣기만 하면 됩니다.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic">📱</div>
+        <div><h4>앱처럼 홈 화면에</h4><p>홈 화면에 추가하면 주소창 없는 앱처럼 열려요. 설치 파일도, 스토어 심사도 필요 없어요.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>이렇게 진행해요</h2></div>
+    <div class="steps">
+      <div class="steprow"><div class="n">1</div><div><h4>메뉴·옵션 정리</h4><p>가격표와 옵션, 예약 가능 시간을 표로 정리해 주시면 그대로 화면이 됩니다.</p></div></div>
+      <div class="steprow"><div class="n">2</div><div><h4>디자인 시안 1회</h4><p>브랜드 색과 사진을 넣어 시안을 보여 드리고, 고칠 곳을 반영합니다.</p></div></div>
+      <div class="steprow"><div class="n">3</div><div><h4>제작·링크 배포</h4><p>휴대폰 화면부터 확인하며 만들고, 링크 주소와 QR을 드려요.</p></div></div>
+      <div class="steprow"><div class="n">4</div><div><h4>수정·소스 코드 전달</h4><p>오픈 후 1~3회 수정, 원하시면 소스 코드와 사용 설명도 함께 드립니다.</p></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>제작 패키지 예시</h2><span class="sub">페이지 수·수정 횟수로 선택</span></div>
+    <div class="price-3">
+      <div class="pkg"><div class="lv">STANDARD</div><div class="pr">15만원</div><div class="mt">1페이지<br>작업 5일<br>수정 1회</div></div>
+      <div class="pkg hi"><div class="lv">DELUXE</div><div class="pr">25만원</div><div class="mt">3페이지<br>작업 7일<br>수정 2회</div></div>
+      <div class="pkg"><div class="lv">PREMIUM</div><div class="pr">39만원</div><div class="mt">4페이지<br>작업 10일<br>수정 3회</div></div>
+    </div>
+  </div>
+
+  <div class="cta-zone">
+    <div class="k">MADE BY 달빛 웹앱</div>
+    <h3>이런 미니 웹앱,<br>가게에 맞게 만들어 드려요</h3>
+    <p>계산기·예약·견적·기록장을 링크 하나로. 휴대폰에서 바로 쓰고, 원하시면 소스 코드까지 드립니다.</p>
+    <div class="btns">
+      <a class="b main" id="kmongBtn" href="https://kmong.com" target="_blank" rel="noopener">크몽에서 제작 의뢰하기 <span>→</span></a>
+      <a class="b sub" href="https://smartstore.naver.com/atelierdalbit" target="_blank" rel="noopener">LUNEMOA 루네모아 쇼룸 둘러보기</a>
+    </div>
+    <div class="note">크몽 서비스 <b>#910064</b> · 계산기·기록장 미니 웹앱 PWA 제작</div>
+  </div>
+
+  <footer>
+    <div class="f-links">
+      <a href="https://dandankong.tistory.com" target="_blank" rel="noopener">티스토리</a>
+      <a href="https://smartstore.naver.com/atelierdalbit" target="_blank" rel="noopener">스마트스토어</a>
+      <a href="https://dandankong95.github.io/dandan-tools/" target="_blank" rel="noopener">무료 도구 3종</a>
+    </div>
+    이 페이지의 업체·인물·가격은 실제 서비스 예시를 보여 드리기 위한 <b>샘플</b>입니다.<br>
+    휴대폰에서 홈 화면에 추가하면 앱처럼 열립니다.<br>
+    © 2026 달빛 웹앱 · 단단콩
+  </footer>
+</main>
+
+<div class="dock">
+  <div class="box">
+    <div class="info">
+      <div class="lb" id="dockLabel">예상 금액</div>
+      <div class="vl" id="dockValue">0원</div>
+      <div class="sb" id="dockSub">메뉴를 선택해 주세요</div>
+    </div>
+    <button class="go" id="dockBtn" type="button">요약 복사</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- 공통 유틸 ---------------- */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const won = n => n.toLocaleString("ko-KR");
+  const wonW = n => won(n) + "원";
+  const durText = m => (m >= 60 ? Math.floor(m / 60) + "시간" + (m % 60 ? " " + (m % 60) + "분" : "") : m + "분");
+  const pad = n => String(n).padStart(2, "0");
+  const hhmm = m => pad(Math.floor(m / 60)) + ":" + pad(m % 60);
+
+  const toastEl = $("#toast");
+  let toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("on"), 2200);
+  }
+
+  function copyText(text, okMsg) {
+    const done = () => toast(okMsg || "복사했어요. 카톡에 붙여 넣어 보세요");
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { toast("복사가 안 되면 화면의 내용을 길게 눌러 복사해 주세요"); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  }
+
+  const today = new Date();
+  const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  $("#todayLabel").textContent = (today.getMonth() + 1) + "월 " + today.getDate() + "일 (" + WEEK[today.getDay()] + ")";
+
+  /* ---------------- 탭 ---------------- */
+  const TABS = { beauty: "beauty", shop: "shop", creator: "creator" };
+  function setTab(name, push) {
+    if (!TABS[name]) name = "beauty";
+    document.body.dataset.tab = name;
+    $$(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"));
+    $$(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + name));
+    updateDock();
+    if (push && location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  }
+  $$(".tab").forEach(t => t.addEventListener("click", () => {
+    setTab(t.dataset.tab, true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+  window.addEventListener("hashchange", () => setTab(location.hash.replace("#", ""), false));
+
+  /* ================= 1. 뷰티 ================= */
+  const MENUS = [
+    { id: "gel1", name: "젤 네일 원톤", price: 45000, min: 70, desc: "손 10손가락 · 컬러 1가지 · 큐티클 정리" },
+    { id: "french", name: "젤 네일 프렌치", price: 55000, min: 85, desc: "프렌치 팁 라인 정리 포함" },
+    { id: "mirror", name: "미러 · 글리터 네일", price: 60000, min: 90, desc: "미러 파우더 또는 글리터 마감" },
+    { id: "lash", name: "속눈썹 연장", price: 50000, min: 90, desc: "자연스러운 1:1 연장 · 눈매 상담" },
+    { id: "wax", name: "눈썹 왁싱", price: 15000, min: 20, desc: "모양 정리 · 잔털 제거" },
+    { id: "pedi", name: "발 젤 네일", price: 39000, min: 60, desc: "발 10발가락 · 발톱 정리" }
+  ];
+  const ARTS = [
+    { id: "cubic", name: "큐빅 아트", price: 8000, min: 15 },
+    { id: "grad", name: "그라데이션", price: 10000, min: 20 },
+    { id: "syrup", name: "시럽 아트", price: 6000, min: 15 },
+    { id: "stone", name: "스톤 아트", price: 5000, min: 10 },
+    { id: "tip", name: "프렌치 팁 추가", price: 7000, min: 15 }
+  ];
+  const REMOVES = [
+    { id: "geloff", name: "젤 제거", price: 10000, min: 30 },
+    { id: "other", name: "타샵 제거", price: 15000, min: 40 }
+  ];
+  const DESIGNERS = [
+    { id: "any", name: "담당 디자이너", price: 0, min: 0, desc: "가장 빨리 가능한 시간" },
+    { id: "chief", name: "원장 지정", price: 10000, min: 20, desc: "원장 스케줄로 예약" }
+  ];
+
+  const sel = { menus: new Set(["gel1"]), arts: new Set(), removes: new Set(), designer: "any", slot: null };
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+
+  const menuList = $("#menuList");
+  MENUS.forEach(m => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.dataset.id = m.id;
+    b.setAttribute("aria-pressed", sel.menus.has(m.id) ? "true" : "false");
+    b.innerHTML = '<span class="box">' + CHECK + '</span><span class="txt"><span class="nm">' + m.name + '</span><span class="ds">' + m.desc + '</span></span>' +
+      '<span class="pr">' + wonW(m.price) + '<small>' + durText(m.min) + '</small></span>';
+    b.addEventListener("click", () => {
+      sel.menus.has(m.id) ? sel.menus.delete(m.id) : sel.menus.add(m.id);
+      b.setAttribute("aria-pressed", sel.menus.has(m.id) ? "true" : "false");
+      renderBeauty();
+    });
+    menuList.appendChild(b);
+  });
+
+  function buildToggles(host, data, setRef, onChange) {
+    data.forEach(o => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tg";
+      b.dataset.id = o.id;
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = o.name + '<span class="p">+' + won(o.price) + '</span>';
+      b.addEventListener("click", () => {
+        setRef.has(o.id) ? setRef.delete(o.id) : setRef.add(o.id);
+        b.setAttribute("aria-pressed", setRef.has(o.id) ? "true" : "false");
+        (onChange || renderBeauty)();
+      });
+      host.appendChild(b);
+    });
+  }
+  buildToggles($("#artList"), ARTS, sel.arts);
+  buildToggles($("#removeList"), REMOVES, sel.removes);
+
+  const designerList = $("#designerList");
+  DESIGNERS.forEach(d => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pill";
+    b.dataset.id = d.id;
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-checked", d.id === sel.designer ? "true" : "false");
+    b.innerHTML = '<span class="dot"></span><span class="txt">' + d.name + ' <span style="color:var(--ink3);font-size:11.5px">· ' + d.desc + '</span></span>' +
+      '<span class="pr">' + (d.price ? "+" + wonW(d.price) : "추가 없음") + '</span>';
+    b.addEventListener("click", () => {
+      sel.designer = d.id;
+      $$(".pill", designerList).forEach(x => x.setAttribute("aria-checked", x.dataset.id === d.id ? "true" : "false"));
+      renderBeauty();
+    });
+    designerList.appendChild(b);
+  });
+
+  /* 예약 슬롯 : 11:00 ~ 19:30, 30분 단위 / 이미 찬 시간 고정 */
+  const OPEN = 11 * 60, CLOSE = 21 * 60;
+  const BOOKED = ["12:00", "13:30", "16:00", "18:30", "19:00"];
+  const slotList = $("#slotList");
+  for (let t = OPEN; t <= 19 * 60 + 30; t += 30) {
+    const label = hhmm(t);
+    const busy = BOOKED.indexOf(label) > -1;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "slot" + (busy ? " busy" : "");
+    b.dataset.t = t;
+    b.setAttribute("aria-pressed", "false");
+    b.disabled = busy;
+    b.innerHTML = label + (busy ? "<small>마감</small>" : "");
+    if (!busy) b.addEventListener("click", () => {
+      sel.slot = sel.slot === t ? null : t;
+      $$(".slot", slotList).forEach(x => x.setAttribute("aria-pressed", x.dataset.t === String(sel.slot) ? "true" : "false"));
+      renderBeauty();
+    });
+    slotList.appendChild(b);
+  }
+
+  function beautyState() {
+    const menus = MENUS.filter(m => sel.menus.has(m.id));
+    const arts = ARTS.filter(a => sel.arts.has(a.id));
+    const removes = REMOVES.filter(r => sel.removes.has(r.id));
+    const des = DESIGNERS.filter(d => d.id === sel.designer)[0];
+    const price = menus.concat(arts, removes, [des]).reduce((s, o) => s + o.price, 0);
+    const mins = menus.concat(arts, removes, [des]).reduce((s, o) => s + o.min, 0);
+    return { menus, arts, removes, des, price, mins };
+  }
+
+  function renderBeauty() {
+    const s = beautyState();
+    const end = sel.slot !== null ? sel.slot + s.mins : null;
+    const over = end !== null && end > CLOSE;
+    const rows = [];
+    s.menus.forEach(m => rows.push('<div class="line"><span>' + m.name + '</span><span>' + wonW(m.price) + '</span></div>'));
+    s.arts.forEach(a => rows.push('<div class="line"><span>' + a.name + '</span><span>+' + wonW(a.price) + '</span></div>'));
+    s.removes.forEach(r => rows.push('<div class="line"><span>' + r.name + '</span><span>+' + wonW(r.price) + '</span></div>'));
+    if (s.des.price) rows.push('<div class="line"><span>' + s.des.name + '</span><span>+' + wonW(s.des.price) + '</span></div>');
+
+    const timeText = sel.slot !== null
+      ? (hhmm(sel.slot) + " ~ " + hhmm(end) + " (" + durText(s.mins) + ")")
+      : "시간을 선택해 주세요";
+
+    $("#beautySum").innerHTML =
+      (rows.length ? rows.join("") : '<div class="line mute"><span>아직 선택한 시술이 없어요</span><span>—</span></div>') +
+      '<hr>' +
+      '<div class="total"><span class="lb">예상 결제 금액</span><span class="val">' + wonW(s.price) + '</span></div>' +
+      '<div class="meta">' +
+        '<span class="tag">소요 시간 <b>' + durText(s.mins) + '</b></span>' +
+        '<span class="tag">예약 <b>' + (sel.slot !== null ? hhmm(sel.slot) + " ~ " + hhmm(end) : "미선택") + '</b></span>' +
+        '<span class="tag">담당 <b>' + (s.des.id === "chief" ? "원장" : "디자이너") + '</b></span>' +
+      '</div>' +
+      '<div class="warn' + (over ? " on" : "") + '">선택한 시술 시간이 영업 종료(21:00)를 넘어요. 더 이른 시간을 골라 주세요.</div>' +
+      '<button class="cta-copy" type="button" id="beautyCopy">예약 요약 복사하기</button>' +
+      '<button class="cta-ghost" type="button" id="beautyReset">선택 초기화</button>';
+
+    $("#beautyCopy").addEventListener("click", () => {
+      const lines = ["[달빛 네일 예약 요약]", "· 날짜: " + $("#todayLabel").textContent];
+      if (s.menus.length) lines.push("· 시술: " + s.menus.map(m => m.name).join(", "));
+      else lines.push("· 시술: (미선택)");
+      if (s.arts.length) lines.push("· 아트: " + s.arts.map(a => a.name).join(", "));
+      if (s.removes.length) lines.push("· 제거: " + s.removes.map(r => r.name).join(", "));
+      lines.push("· 담당: " + (s.des.id === "chief" ? "원장 지정" : "담당 디자이너"));
+      lines.push("· 시간: " + (sel.slot !== null ? hhmm(sel.slot) + " ~ " + hhmm(end) + " (" + durText(s.mins) + ")" : "미정"));
+      lines.push("· 예상 금액: " + wonW(s.price));
+      if (over) lines.push("※ 영업 종료(21:00) 이후로 끝나요. 시간 조정이 필요합니다.");
+      copyText(lines.join("\n"));
+    });
+    $("#beautyReset").addEventListener("click", () => {
+      sel.menus = new Set(["gel1"]); sel.arts.clear(); sel.removes.clear(); sel.designer = "any"; sel.slot = null;
+      $$(".opt", menuList).forEach(b => b.setAttribute("aria-pressed", b.dataset.id === "gel1" ? "true" : "false"));
+      $$(".tg").forEach(b => b.setAttribute("aria-pressed", "false"));
+      $$(".pill", designerList).forEach(x => x.setAttribute("aria-checked", x.dataset.id === "any" ? "true" : "false"));
+      $$(".slot", slotList).forEach(x => x.setAttribute("aria-pressed", "false"));
+      renderBeauty(); updateDock();
+      toast("처음 상태로 돌아왔어요");
+    });
+    updateDock();
+  }
+
+  /* ================= 2. 공방 ================= */
+  const ITEMS = [
+    { id: "candle", name: "소이 캔들 200g", price: 12000, desc: "천연 소이왁스 · 연소 40시간" },
+    { id: "diffuser", name: "룸 디퓨저 150ml", price: 18000, desc: "리드스틱 포함 · 약 2개월" },
+    { id: "soap", name: "수제 비누 3구 세트", price: 6000, desc: "저자극 · 선물 포장 인기" },
+    { id: "lipbalm", name: "비건 립밤", price: 8000, desc: "무향 · 촉촉한 발림" },
+    { id: "sachet", name: "드라이플라워 향주머니", price: 7000, desc: "옷장·신발장용" }
+  ];
+  const PACKS = [
+    { id: "basic", name: "기본 포장", price: 0, desc: "완충재 + 브랜드 스티커" },
+    { id: "gift", name: "선물 포장", price: 2000, desc: "크라프트 박스 + 리본" },
+    { id: "premium", name: "프리미엄 포장", price: 3500, desc: "하드 박스 + 리본 + 메시지 카드" }
+  ];
+  const SHIPS = [
+    { id: "pickup", name: "매장 픽업", price: 0, desc: "제작 완료 후 방문 수령" },
+    { id: "parcel", name: "택배 (3,000원)", price: 3000, desc: "제주·도서산간 추가" },
+    { id: "quick", name: "퀵 배송", price: 6000, desc: "서울·경기 일부 지역" }
+  ];
+  const EXTRAS = [
+    { id: "engrave", name: "이름 각인", price: 3000 },
+    { id: "card", name: "메시지 카드", price: 1000 },
+    { id: "tag", name: "핸드태그", price: 1500 }
+  ];
+
+  const shop = { qty: { candle: 1, diffuser: 0, soap: 0, lipbalm: 0, sachet: 0 }, pack: "basic", ship: "parcel", extras: new Set() };
+
+  const itemList = $("#itemList");
+  ITEMS.forEach(it => {
+    const row = document.createElement("div");
+    row.className = "item" + (shop.qty[it.id] ? " on" : "");
+    row.dataset.id = it.id;
+    row.innerHTML = '<div class="txt"><div class="nm">' + it.name + '</div><div class="ds">' + it.desc + '</div><div class="pr">' + wonW(it.price) + '</div></div>' +
+      '<div class="step"><button type="button" data-act="minus" aria-label="' + it.name + ' 수량 줄이기">−</button>' +
+      '<span class="q">' + shop.qty[it.id] + '</span>' +
+      '<button type="button" data-act="plus" aria-label="' + it.name + ' 수량 늘리기">+</button></div>';
+    row.addEventListener("click", e => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const q = shop.qty[it.id];
+      if (btn.dataset.act === "plus" && q < 20) shop.qty[it.id] = q + 1;
+      if (btn.dataset.act === "minus" && q > 0) shop.qty[it.id] = q - 1;
+      $(".q", row).textContent = shop.qty[it.id];
+      row.classList.toggle("on", shop.qty[it.id] > 0);
+      renderShop();
+    });
+    itemList.appendChild(row);
+  });
+
+  function buildPills(host, data, key, refObj) {
+    data.forEach(o => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill";
+      b.dataset.id = o.id;
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", refObj[key] === o.id ? "true" : "false");
+      b.innerHTML = '<span class="dot"></span><span class="txt">' + o.name + '<span style="display:block;color:var(--ink3);font-size:11px">' + o.desc + '</span></span>' +
+        '<span class="pr">' + (o.price ? "+" + wonW(o.price) : "무료") + '</span>';
+      b.addEventListener("click", () => {
+        refObj[key] = o.id;
+        $$(".pill", host).forEach(x => x.setAttribute("aria-checked", x.dataset.id === o.id ? "true" : "false"));
+        renderShop();
+      });
+      host.appendChild(b);
+    });
+  }
+  buildPills($("#packList"), PACKS, "pack", shop);
+  buildPills($("#shipList"), SHIPS, "ship", shop);
+  buildToggles($("#extraList"), EXTRAS, shop.extras, () => renderShop());
+
+  function shopState() {
+    const lines = ITEMS.filter(i => shop.qty[i.id] > 0).map(i => ({ name: i.name, qty: shop.qty[i.id], sum: i.price * shop.qty[i.id] }));
+    const qty = lines.reduce((s, l) => s + l.qty, 0);
+    const itemsSum = lines.reduce((s, l) => s + l.sum, 0);
+    const pack = PACKS.filter(p => p.id === shop.pack)[0];
+    const ship = SHIPS.filter(p => p.id === shop.ship)[0];
+    const extras = EXTRAS.filter(e => shop.extras.has(e.id));
+    const extrasSum = extras.reduce((s, e) => s + e.price, 0);
+    const discount = qty >= 5 ? Math.round(itemsSum * 0.1) : 0;
+    const total = itemsSum - discount + pack.price + ship.price + extrasSum;
+    const days = qty > 0 ? 2 + Math.ceil(qty / 5) : 0;
+    return { lines, qty, itemsSum, pack, ship, extras, extrasSum, discount, total, days };
+  }
+
+  function renderShop() {
+    const s = shopState();
+    const rows = s.lines.map(l => '<div class="line"><span>' + l.name + ' × ' + l.qty + '</span><span>' + wonW(l.sum) + '</span></div>');
+    if (s.pack.price) rows.push('<div class="line"><span>' + s.pack.name + '</span><span>+' + wonW(s.pack.price) + '</span></div>');
+    s.extras.forEach(e => rows.push('<div class="line"><span>' + e.name + '</span><span>+' + wonW(e.price) + '</span></div>'));
+    rows.push('<div class="line"><span>' + s.ship.name + '</span><span>' + (s.ship.price ? "+" + wonW(s.ship.price) : "무료") + '</span></div>');
+
+    $("#shopSum").innerHTML =
+      (s.lines.length ? rows.join("") : '<div class="line mute"><span>아직 담은 상품이 없어요</span><span>—</span></div>') +
+      (s.discount ? '<div class="line minus"><span>5개 이상 주문 10% 할인</span><span>−' + wonW(s.discount) + '</span></div>' : '') +
+      '<hr>' +
+      '<div class="total"><span class="lb">견적 합계</span><span class="val">' + wonW(s.total) + '</span></div>' +
+      '<div class="meta">' +
+        '<span class="tag">총 <b>' + s.qty + '개</b></span>' +
+        '<span class="tag">제작 <b>' + (s.qty ? "약 " + s.days + "일" : "—") + '</b></span>' +
+        '<span class="tag">' + (s.ship.id === "pickup" ? "방문 <b>픽업</b>" : "택배 <b>발송</b>") + '</span>' +
+      '</div>' +
+      (s.qty === 0 ? '<div class="warn on">상품을 1개 이상 담아 주세요.</div>' : '') +
+      (s.qty > 0 && s.qty < 5 ? '<div class="warn on" style="color:#4F7B62;background:#F0F7F2;border-color:#D9EADF">' + (5 - s.qty) + '개 더 담으면 10% 할인이 적용돼요.</div>' : '') +
+      '<button class="cta-copy" type="button" id="shopCopy">주문 문구 복사하기</button>' +
+      '<button class="cta-ghost" type="button" id="shopReset">선택 초기화</button>';
+
+    $("#shopCopy").addEventListener("click", () => {
+      if (!s.qty) { toast("상품을 먼저 담아 주세요"); return; }
+      const lines = ["[달빛공방 주문서]"];
+      s.lines.forEach(l => lines.push("· " + l.name + " × " + l.qty + " = " + wonW(l.sum)));
+      lines.push("· 포장: " + s.pack.name + (s.pack.price ? " (+" + wonW(s.pack.price) + ")" : ""));
+      if (s.extras.length) lines.push("· 옵션: " + s.extras.map(e => e.name).join(", "));
+      lines.push("· 수령: " + s.ship.name + (s.ship.price ? " (+" + wonW(s.ship.price) + ")" : ""));
+      if (s.discount) lines.push("· 할인: 5개 이상 10% (−" + wonW(s.discount) + ")");
+      lines.push("· 합계: " + wonW(s.total));
+      lines.push("· 예상 제작: 약 " + s.days + "일");
+      copyText(lines.join("\n"));
+    });
+    $("#shopReset").addEventListener("click", () => {
+      Object.keys(shop.qty).forEach(k => shop.qty[k] = 0);
+      shop.qty.candle = 1; shop.pack = "basic"; shop.ship = "parcel"; shop.extras.clear();
+      $$(".item", itemList).forEach(r => {
+        r.classList.toggle("on", r.dataset.id === "candle");
+        $(".q", r).textContent = shop.qty[r.dataset.id];
+      });
+      $$(".pill", $("#packList")).forEach(x => x.setAttribute("aria-checked", x.dataset.id === "basic" ? "true" : "false"));
+      $$(".pill", $("#shipList")).forEach(x => x.setAttribute("aria-checked", x.dataset.id === "parcel" ? "true" : "false"));
+      $$(".tg", $("#extraList")).forEach(x => x.setAttribute("aria-pressed", "false"));
+      renderShop(); toast("처음 상태로 돌아왔어요");
+    });
+    updateDock();
+  }
+
+  /* ================= 3. 크리에이터 ================= */
+  const CLASSES = [
+    { d: "14", w: "토", title: "크리스마스 캔들 클래스", time: "14:00 ~ 16:00 (2시간)", price: 45000, left: "잔여 2석", full: false,
+      body: "<ul><li>파인·시나몬 향으로 나만의 캔들 2개 만들기</li><li>드라이플라워 토퍼 &amp; 리본 마감</li><li>재료·도구·음료 모두 포함</li><li>2인 이상 신청 시 10% 할인</li></ul>" },
+    { d: "20", w: "금", title: "룸 디퓨저 클래스", time: "19:00 ~ 21:00 (2시간)", price: 39000, left: "잔여 5석", full: false,
+      body: "<ul><li>150ml 디퓨저 + 리드스틱 제작</li><li>향 12종 중 1가지 블렌딩</li><li>라벨·박스 포장까지</li><li>퇴근 후 저녁반</li></ul>" },
+    { d: "27", w: "토", title: "커플 캔들 클래스", time: "11:00 ~ 13:30 (2시간 30분)", price: 78000, left: "마감", full: true,
+      body: "<ul><li>2인 1조 · 캔들 2개 + 미니 디퓨저 1개</li><li>서로의 향을 골라 주는 코스</li><li>사진 촬영 타임 포함</li><li>다음 회차는 1월 첫째 주 예정</li></ul>" }
+  ];
+  const classList = $("#classList");
+  CLASSES.forEach((c, i) => {
+    const el = document.createElement("div");
+    el.className = "acc";
+    el.setAttribute("aria-expanded", "false");
+    el.innerHTML = '<button class="acc-h" type="button" aria-expanded="false">' +
+      '<span class="date"><b>' + c.d + '</b><span>12월 ' + c.w + '</span></span>' +
+      '<span class="txt">' + c.title + '<small>' + c.time + ' · ' + wonW(c.price) + ' · ' +
+      (c.full ? '<span class="badge-full">' + c.left + '</span>' : '<span class="badge-ok">' + c.left + '</span>') + '</small></span>' +
+      '<span class="arw">▾</span></button>' +
+      '<div class="acc-b">' + c.body + '</div>';
+    const head = $(".acc-h", el);
+    head.addEventListener("click", () => {
+      const open = el.getAttribute("aria-expanded") === "true";
+      $$(".acc", classList).forEach(x => {
+        x.setAttribute("aria-expanded", "false");
+        $(".acc-h", x).setAttribute("aria-expanded", "false");
+      });
+      if (!open) { el.setAttribute("aria-expanded", "true"); head.setAttribute("aria-expanded", "true"); }
+    });
+    classList.appendChild(el);
+  });
+
+  const REVIEWS = [
+    { who: "지은 · 12/06 수강", stars: 5, text: "손재주가 없어서 걱정했는데 하나부터 열까지 같이 해 주셔서 완성했어요. 향 고르는 팁도 알려 주셔서 집에서도 만들어 보고 싶어요." },
+    { who: "현우 · 11/29 기업 워크숍", stars: 5, text: "회사 워크숍으로 12명이 갔는데 준비가 꼼꼼했어요. 재료도 넉넉했고 다들 사진 찍느라 시간 가는 줄 몰랐습니다." },
+    { who: "수민 · 11/22 수강", stars: 4, text: "공간이 아늑해서 좋았어요. 주차 자리가 조금 좁아서 대중교통을 추천드려요. 캔들은 정말 예쁘게 나왔습니다." }
+  ];
+  const reviewList = $("#reviewList");
+  REVIEWS.forEach(r => {
+    const el = document.createElement("div");
+    el.className = "acc review";
+    el.setAttribute("aria-expanded", "false");
+    el.innerHTML = '<button class="acc-h" type="button" aria-expanded="false">' +
+      '<span class="txt"><span class="stars">' + "★".repeat(r.stars) + "☆".repeat(5 - r.stars) + '</span> ' +
+      '<span style="font-size:12px;color:var(--ink3)">' + r.who + '</span></span><span class="arw">▾</span></button>' +
+      '<div class="acc-b"><p>' + r.text + '</p></div>';
+    const head = $(".acc-h", el);
+    head.addEventListener("click", () => {
+      const open = el.getAttribute("aria-expanded") === "true";
+      el.setAttribute("aria-expanded", open ? "false" : "true");
+      head.setAttribute("aria-expanded", open ? "false" : "true");
+    });
+    reviewList.appendChild(el);
+  });
+
+  $("#creatorSum").innerHTML =
+    '<div class="line"><span>12월 원데이 클래스</span><span>3회</span></div>' +
+    '<div class="line"><span>체험 인원</span><span>누적 128명</span></div>' +
+    '<div class="line"><span>평균 만족도</span><span>4.9 / 5.0</span></div>' +
+    '<hr>' +
+    '<div class="total"><span class="lb">클래스 문의</span><span class="val">카톡 1:1</span></div>' +
+    '<div class="meta"><span class="tag">단체·기업 <b>별도 견적</b></span><span class="tag">주차 <b>2대</b></span><span class="tag">소요 <b>2시간</b></span></div>' +
+    '<button class="cta-copy" type="button" id="creatorCopy">문의 문구 복사하기</button>';
+
+  $("#creatorCopy").addEventListener("click", () => {
+    copyText("[달빛공방 클래스 문의]\n· 문의: 김민서 (@minseo.candle)\n· 클래스: 크리스마스 캔들 클래스 (12/14 토 14:00)\n· 인원: 2명\n· 문의 내용: 2인 신청 시 할인 적용되는지 궁금해요. 주차도 가능할까요?");
+  });
+
+  $$("[data-demo]").forEach(b => b.addEventListener("click", () => {
+    toast("샘플 링크예요 · 실제 제작하면 대표님 채널로 연결됩니다");
+  }));
+
+  /* ---------------- 하단 고정 바 ---------------- */
+  function updateDock() {
+    const tab = document.body.dataset.tab;
+    if (tab === "beauty") {
+      const s = beautyState();
+      $("#dockLabel").textContent = "예상 결제 금액";
+      $("#dockValue").textContent = wonW(s.price);
+      $("#dockSub").textContent = s.menus.length || s.arts.size || s.removes.size
+        ? durText(s.mins) + " · " + (sel.slot !== null ? hhmm(sel.slot) + " 시작" : "시간 미선택")
+        : "메뉴를 선택해 주세요";
+      $("#dockBtn").textContent = "요약 복사";
+    } else if (tab === "shop") {
+      const s = shopState();
+      $("#dockLabel").textContent = "견적 합계";
+      $("#dockValue").textContent = wonW(s.total);
+      $("#dockSub").textContent = s.qty ? "총 " + s.qty + "개 · 제작 약 " + s.days + "일" : "상품을 담아 주세요";
+      $("#dockBtn").textContent = "주문 복사";
+    } else {
+      $("#dockLabel").textContent = "12월 클래스";
+      $("#dockValue").textContent = "3회 · 잔여 7석";
+      $("#dockSub").textContent = "크리스마스 캔들 · 디퓨저 · 커플";
+      $("#dockBtn").textContent = "문의 복사";
+    }
+  }
+  $("#dockBtn").addEventListener("click", () => {
+    const tab = document.body.dataset.tab;
+    const b = tab === "beauty" ? $("#beautyCopy") : tab === "shop" ? $("#shopCopy") : $("#creatorCopy");
+    if (b) b.click();
+  });
+
+  /* ---------------- 시작 ---------------- */
+  renderBeauty();
+  renderShop();
+  setTab(location.hash.replace("#", "") || "beauty", false);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+})();
+</script>
+</body>
+</html>

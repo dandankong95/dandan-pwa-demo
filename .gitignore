@@ -3,3 +3,4 @@ products/
 NOTES_internal.md
 *.pyc
 __pycache__/
+shots/

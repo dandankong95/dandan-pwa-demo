@@ -84,7 +84,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .bar{
   position:sticky;top:0;z-index:60;height:var(--bar);
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:0 16px;
+  padding:0 max(16px, calc((100% - 540px) / 2));
   background:color-mix(in srgb, var(--ivory) 86%, transparent);
   backdrop-filter:saturate(180%) blur(14px);
   -webkit-backdrop-filter:saturate(180%) blur(14px);
